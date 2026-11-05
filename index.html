@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>LightBulb! - Creative Workspace</title>
-    <link rel="stylesheet" href="style.css"
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
     <header>
@@ -22,7 +22,55 @@
             </div>
 
             <p>Capture your ideas, organize your thoughts, and bring your creativity to life!</p>
+            <details>
+                <summary>How to Use LightBulb! (Click for Help)</summary>
 
+                <p>Step 1: Click + New Sticky Note.</p>
+                <p>Step 2: Enter a title and description.</p>
+                <p>step 3: Choose a sticky note color.</p>
+                <p>Step 4: Your idea will be saved automatically.</p>
+
+                <p>You can edit your ideas later using the pencil icon.</p>
+
+                <p>
+                    Important: Ideas are saved in this browser.
+                    Clearing browser data may permanently remove them.
+                </p>
+
+                <p>If you delete a note by mistake, click Undo Last Delete to restore it.</p>
+                
+            </details>
+            <button id="undoDeleteBtn" type="button" hidden>
+                Undo Last Delete
+            </button>
+
+            <details>
+                <summary>Prefer a form? Create an idea here instead!</summary>
+
+                <form id="noteForm">
+                    <p>
+                        <label for="noteTitle">Idea Title:</label>
+                        <input type="text" id="noteTitle" required>
+                    </p>
+
+                    <p>
+                        <label for="noteDescription">Description:</label>
+                        <textarea id="noteDescription"></textarea>
+                    </p>
+
+                    <p>
+                        <label for="noteColor">Sticky Note Color:</label>
+                        <select id="noteColor">
+                            <option value="yellow">Yellow</option>
+                            <option value="pink">Pink</option>
+                            <option value="blue">Blue</option>
+                            <option value="green">Green</option>
+                        </select>
+                    </p>
+
+                    <button type="submit">Create Idea</button>
+                </form>
+            </details>
             <div id="notesContainer" class="notes-container">
                 <!-- Sticky notes will appear here -->
             </div>

@@ -148,3 +148,52 @@ button:focus-visible {
     outline: 3px solid #333333;
     outline-offset: 2px;
 }
+
+/* Alternative Creation Form */
+#noteForm {
+    max-width: 450px;
+    padding: 20px;
+    margin-top: 15px;
+    background-color: #FFF9E6;
+    border-radius: 12px;
+}
+
+#noteForm p {
+    margin: 0 0 15px;
+}
+
+#noteForm label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: bold;
+}
+
+#noteForm input,
+#noteForm textarea,
+#noteForm select {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #CCCCCC;
+    border-radius: 8px;
+    font: inherit;
+}
+
+#noteForm textarea {
+    min-height: 75px;
+    resize: vertical;
+}
+
+/* Spacing between expandable sections */
+details {
+    margin: 12px 0;
+}
+
+summary {
+    cursor: pointer;
+    font-weight: bold;
+}
+
+#undoDeleteBtn {
+    margin: 10px 0;
+}

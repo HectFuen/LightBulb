@@ -1,6 +1,11 @@
 const addNoteBtn = document.getElementById("addNoteBtn");
 const notesContainer = document.getElementById("notesContainer");
 
+// Undo Delete
+const undoDeleteBtn = document.getElementById("undoDeleteBtn");
+let lastDeleteNote = null;
+let lastDeleteIndex = null;
+
 function createNote(title, description, noteColor) {
     const note = document.createElement("div");
     note.className = "sticky-note";
@@ -67,7 +72,15 @@ function createNote(title, description, noteColor) {
         );
 
         if (confirmed) {
+            // Remember the deleted note and its position
+            lastDeleteNote = note;
+            lastDeleteIndex = Array.from(notesContainer.children).indexOf(note);
+
+            // Remove the note
             note.remove();
+
+            // Show Undo button
+            undoDeleteBtn.hidden = false;
 
             // Save chnages after deleting a note
             saveNotes();
@@ -148,3 +161,57 @@ function loadNotes() {
 // Load saved notes when page opens
 loadNotes();
 
+// Restore the last deleted sticky note
+undoDeleteBtn.addEventListener("click", function() {
+    if (lastDeleteNote === null) {
+        return;
+    }
+
+    // Find where the note belonged originally
+    const nextNote = notesContainer.children[lastDeleteIndex];
+
+    // Restore the note to original position
+    notesContainer.insertBefore(lastDeleteNote, nextNote || null);
+
+    saveNotes();
+
+    // Reset the Undo feature
+    lastDeleteNote = null;
+    lastDeleteIndex = null;
+    undoDeleteBtn.hidden = true;
+});
+
+// Alternative sticky note form
+const noteForm = document.getElementById("noteForm");
+
+noteForm.addEventListener("submit", function(event) {
+    // Prevent the page from refreshing
+    event.preventDefault();
+
+    // Get information from the form
+    const title = document.getElementById("noteTitle").value.trim();
+    const description = document.getElementById("noteDescription").value;
+    const color = document.getElementById("noteColor").value;
+
+    // Make sure the title is not empty
+    if (title === "") {
+        alert("Your note must have a title.");
+        return;
+    }
+    
+    // Convert the selected color to its hex code
+    const colors = {
+        yellow: "#FFF3A3",
+        pink: "#FFD6E7",
+        blue: "#CDEBFF",
+        green: "#D8F5C0"
+    };
+
+    const noteColor = colors[color];
+
+    // Create and save the note
+    createNote(title, description, noteColor);
+    saveNotes();
+
+    noteForm.reset();
+});
