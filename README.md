@@ -33,12 +33,14 @@ LightBulb! communicates with four independently running microservices through HT
 
 | Microservice | Port | Purpose |
 |---|---|---|
-| Tagging | 3001 | Creates and manages tags associated with notes. |
-| Search | 3002 | Filters notes based on keyword searches. |
-| Document Builder | 3003 | Generates documents from note titles and descriptions. |
-| Settings | 3004 | Stores and retrieves user preferences. |
+| [Tagging](https://github.com/HectFuen/Tagging-microservice) | 3001 | Creates and manages tags associated with notes. |
+| [Search](https://github.com/HectFuen/Search-microservice) | 3002 | Filters notes based on keyword searches. |
+| [Document Builder](https://github.com/HectFuen/Document-Builder-microservice) | 3003 | Generates documents from note titles and descriptions. |
+| [Settings](https://github.com/jeremy-lammon/CS361-Settings-Microservice) | 3004 | Stores and retrieves user preferences. |
 
-Each microservice operates in a seperate process from the main application.
+Each microservice operates in a separate process from the main application.
+
+The Settings microservice was developed by Jeremy Lammon and requires CORS configuration for integration with LightBulb!.
 
 ## Technologies Used
 
