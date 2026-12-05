@@ -197,3 +197,207 @@ summary {
 #undoDeleteBtn {
     margin: 10px 0;
 }
+
+/* Sticky Note Tags */
+.note-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 12px;
+    margin-bottom: 12px;
+}
+
+.note-tag {
+    background-color: rgba(255, 255, 255, 0.65);
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+/* Remove button inside each tag */
+.remove-tag-btn {
+    background-color: transparent;
+    border: none;
+    color: #555;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-left: 6px;
+    padding: 0 2px;
+    line-height: 1;
+}
+
+/* Highlight the X when hovering */
+.remove-tag-btn:hover {
+    color: #d62828;
+}
+
+/* Keep tag text and X aligned */
+.note-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+}
+
+/* Search Microservice Interface */
+.search-container {
+    margin-top: 25px;
+}
+
+.search-container label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.search-controls {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+#searchInput {
+    flex: 1;
+    min-width: 180px;
+    padding: 12px;
+    border: 1px solid #CCCCCC;
+    border-radius: 12px;
+    font: inherit;
+}
+
+#searchStatus {
+    color: #666666;
+    font-size: 14px;
+}
+
+#clearSearchBtn {
+    background-color: #EEEEEE;
+}
+
+#clearSearchBtn:hover {
+    background-color: #DDDDDD;
+}
+
+.sticky-note[hidden] {
+    display: none;
+}
+
+/* Document Builder Interface */
+.document-editor {
+    max-width: 900px;
+    margin: 30px auto;
+    padding: 30px;
+    background-color: #FFF9E6;
+    border-radius: 20px;
+}
+
+.document-editor[hidden] {
+    display: none;
+}
+
+.document-paper {
+    background-color: white;
+    padding: 35px;
+    margin: 20px 0;
+    border: 1px solid #DDDDDD;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.document-paper label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+#documentTitle,
+#documentContent {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 12px;
+    margin-bottom: 20px;
+    border: 1px solid #CCCCCC;
+    border-radius: 6px;
+    font: inherit;
+}
+
+#documentTitle {
+    font-size: 24px;
+    font-weight: bold;
+}
+
+#documentContent {
+    resize: vertical;
+    line-height: 1.5;
+}
+
+.document-footer {
+    color: #777777;
+    font-size: 12px;
+}
+
+.document-controls {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+#closeDocumentBtn {
+    background-color: #EEEEEE;
+}
+
+#documentStatus {
+    font-size: 14px;
+    color: #666666;
+}
+
+.builder-document-btn {
+    margin-top: 10px;
+    margin-left: 8px;
+    background-color: #FFD54F;
+    border-radius: 10px;
+    padding: 10px 14px;
+    cursor: pointer;
+}
+
+.builder-document-btn:hover {
+    background-color: #f4c430
+}
+
+/* Settings Microservice - Dark Mode */
+
+#themeToggle {
+    margin-top: 15px;
+    padding: 10px 18px;
+    border: none;
+    border-radius: 10px;
+    background-color: #333;
+    color: white;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+body.dark-mode {
+    background-color: #181818;
+    color: #f5f5f5;
+}
+
+body.dark-mode header {
+    background-color: #252525;
+    color: #ffffff;
+}
+
+body.dark-mode .workspace {
+    background-color: #202020;
+    color: #ffffff;
+}
+
+body.dark-mode #themeToggle {
+    background-color: #ffd54f;
+    color: #222;
+}
+
+body.dark-mode .sticky-note {
+    color: #222222;
+}
+

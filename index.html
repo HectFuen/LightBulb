@@ -10,6 +10,10 @@
     <header>
         <h1>💡 LightBulb!</h1>
         <p>Every great idea starts with a spark.</p>
+
+        <button id="themeToggle" type="button">
+            🌙 Dark Mode
+        </button>
     </header>
 
     <main>
@@ -71,12 +75,57 @@
                     <button type="submit">Create Idea</button>
                 </form>
             </details>
+            <!-- Search Sticky Notes -->
+            <div class="search-container">
+                <label for="searchInput">Search Your Ideas</label>
+
+                <div class="search-controls">
+                    <input type="search" id="searchInput"
+                           placeholder="Search by keyword...">
+
+                    <button id="searchBtn" type="button">Search</button>
+                    <button id="clearSearchBtn" type="button">Clear</button>
+                </div>
+
+                <p id="searchStatus" role="status"></p>
+            </div>
             <div id="notesContainer" class="notes-container">
                 <!-- Sticky notes will appear here -->
             </div>
         </section>
     </main>
 
+    <!-- Document Builder Interface -->
+    <section id="documentEditor" class="document-editor" hidden>
+        <h2>📄 Document Builder</h2>
+
+        <p>Transform your ideas into something more.</p>
+
+        <div class="document-paper">
+            <label for="documentTitle">Document Title</label>
+            <input type="text" id="documentTitle">
+
+            <label for="documentContent">Document Content</label>
+            <textarea id="documentContent" rows="12"></textarea>
+
+            <p class="document-footer">
+                Created with LightBulb!
+            </p>
+        </div>
+
+        <div class="document-controls">
+            <button id="downloadDocumentBtn" type="button">
+                Download Document
+            </button>
+
+            <button id="closeDocumentBtn" type="button">
+                Close
+            </button>
+        </div>
+
+        <p id="documentStatus" role="status"></p>
+    </section>
+    
     <script src="script.js"></script>
 </body>
 </html>
